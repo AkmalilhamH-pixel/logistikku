@@ -1,15 +1,22 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../core/theme/app_theme.dart';
+import '../core/utils/formatters.dart';
 import '../models/peminjaman.dart';
 import '../screens/loan_detail_screen.dart';
 import 'dashboard_widgets.dart';
 
 class LoanCard extends StatelessWidget {
-  const LoanCard({super.key, required this.peminjaman, required this.isTerlambat});
+  const LoanCard({
+    super.key,
+    required this.peminjaman,
+    required this.isTerlambat,
+    this.onTap,
+  });
 
   final Peminjaman peminjaman;
   final bool isTerlambat;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -20,13 +27,14 @@ class LoanCard extends StatelessWidget {
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
       child: InkWell(
-        onTap: () {
-          Navigator.of(context).push(
-            MaterialPageRoute<void>(
-              builder: (_) => LoanDetailScreen(peminjaman: peminjaman),
-            ),
-          );
-        },
+        onTap: onTap ??
+            () {
+              Navigator.of(context).push(
+                MaterialPageRoute<bool>(
+                  builder: (_) => LoanDetailScreen(peminjaman: peminjaman),
+                ),
+              );
+            },
         borderRadius: BorderRadius.circular(16),
         child: Padding(
           padding: const EdgeInsets.all(16),
@@ -46,6 +54,7 @@ class LoanCard extends StatelessWidget {
                       ),
                     ),
                   ),
+                  const SizedBox(width: 8),
                   StatusBadge(status: status),
                 ],
               ),
@@ -74,12 +83,12 @@ class LoanCard extends StatelessWidget {
                 children: [
                   _DateInfo(
                     label: 'Pinjam: ',
-                    date: _formatDate(peminjaman.tanggalPinjam),
+                    date: formatTanggal(peminjaman.tanggalPinjam),
                     color: AppTheme.textSecondary,
                   ),
                   _DateInfo(
                     label: status == 'Kembali' ? 'Kembali: ' : 'Tempo: ',
-                    date: _formatDate(peminjaman.tanggalKembali),
+                    date: formatTanggal(peminjaman.tanggalKembali),
                     color: status == 'Terlambat'
                         ? AppTheme.statusDanger
                         : (status == 'Kembali'
@@ -94,18 +103,14 @@ class LoanCard extends StatelessWidget {
       ),
     );
   }
-
-  String _formatDate(DateTime date) {
-    const months = [
-      'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun',
-      'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'
-    ];
-    return '${date.day} ${months[date.month - 1]} ${date.year}';
-  }
 }
 
 class _DateInfo extends StatelessWidget {
-  const _DateInfo({required this.label, required this.date, required this.color});
+  const _DateInfo({
+    required this.label,
+    required this.date,
+    required this.color,
+  });
 
   final String label;
   final String date;

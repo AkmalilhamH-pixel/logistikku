@@ -82,6 +82,32 @@ class AppTheme {
           borderRadius: BorderRadius.circular(12),
           borderSide: const BorderSide(color: statusDanger),
         ),
+        focusedErrorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: const BorderSide(color: statusDanger, width: 2),
+        ),
+        errorStyle: const TextStyle(
+          color: statusDanger,
+          fontSize: 12,
+          fontWeight: FontWeight.w500,
+        ),
+        errorMaxLines: 2,
+      ),
+      dialogTheme: DialogThemeData(
+        backgroundColor: surface,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+          side: const BorderSide(color: border),
+        ),
+      ),
+      snackBarTheme: SnackBarThemeData(
+        backgroundColor: surface,
+        contentTextStyle: const TextStyle(color: textPrimary),
+        behavior: SnackBarBehavior.floating,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+          side: const BorderSide(color: border),
+        ),
       ),
       textTheme: const TextTheme(
         headlineLarge: TextStyle(color: textPrimary, fontWeight: FontWeight.bold),
